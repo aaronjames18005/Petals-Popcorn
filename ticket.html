@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Ticket | PETALS AND POPCORN</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500&family=Poppins:wght@500;600&display=swap');
+
+    body {
+      margin: 0; height: 100vh;
+      background-color: #050505;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1200px; /* 3D Space */
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111 0%, #000 70%);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .ticket-wrapper {
+      width: 340px; height: 550px;
+      animation: float 5s ease-in-out infinite;
+      transform-style: preserve-3d;
+      transition: transform 0.1s;
+      cursor: pointer;
+    }
+
+    .ticket-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    
+    .ticket-wrapper.flipped .ticket-inner { transform: rotateY(180deg); }
+
+    .ticket-front, .ticket-back {
+      width: 100%; height: 100%;
+      position: absolute; backface-visibility: hidden;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #080808 100%);
+      border: 1px solid #D4AF37;
+      box-shadow: 0 25px 50px rgba(212, 175, 55, 0.15), inset 0 0 30px rgba(212, 175, 55, 0.05);
+      padding: 40px; box-sizing: border-box;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .ticket-front { color: #fff; }
+    .ticket-back { transform: rotateY(180deg); align-items: center; text-align: center; }
+
+    .gold-text { color: #D4AF37; font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 2px; }
+    .label { font-size: 0.75rem; color: #BDBDBD; margin-top: 25px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+    .value { font-size: 1.3rem; margin: 0; font-family: 'Cinzel', serif; }
+    
+    #ticket-movie-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); margin: 25px 0; }
+
+    .enter-btn {
+      margin-top: 40px; padding: 15px 30px;
+      background: transparent; border: 1px solid #D4AF37;
+      color: #D4AF37; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem;
+      cursor: pointer; transition: all 0.3s; letter-spacing: 2px;
+    }
+
+    .enter-btn:hover { background: #D4AF37; color: #050505; box-shadow: 0 0 25px rgba(212, 175, 55, 0.4); }
+  </style>
+</head>
+<body>
+
+  <div class="ticket-wrapper" id="ticket">
+    <div class="ticket-inner">
+      
+      <!-- FRONT -->
+      <div class="ticket-front">
+        <h3 class="gold-text" style="text-align: center; margin: 0; font-size: 1.5rem;">ADMIT ONE</h3>
+        <p style="text-align: center; font-size: 0.8rem; margin-top: 5px; color: #888;">PETALS AND POPCORN</p>
+        
+        <div class="divider"></div>
+
+        <p class="label">Movie</p>
+        <p class="value" id="ticket-movie-title">Secret Film</p>
+
+        <p class="label">Seat</p>
+        <p class="value">A23</p>
+
+        <div style="display: flex; justify-content: space-between;">
+          <div><p class="label">Issued To</p><p class="value">Aruni</p></div>
+          <div><p class="label">Presented By</p><p class="value">Aaron</p></div>
+        </div>
+
+        <div class="divider"></div>
+        <p class="label" style="text-align: center;">Valid</p>
+        <p class="value" style="text-align: center; font-size: 1rem;">One Beautiful Evening</p>
+      </div>
+
+      <!-- BACK -->
+      <div class="ticket-back">
+        <h2 class="gold-text" style="font-size: 2rem;">Ready For The Show?</h2>
+        <button class="enter-btn" onclick="enterTheatre(event)">Enter Theatre</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // 1. Pull the selected movie data from the previous page
+    const storedMovie = localStorage.getItem('selectedMovie');
+    if (storedMovie) {
+      document.getElementById('ticket-movie-title').innerText = storedMovie;
+    }
+
+    // 2. 3D Hover Effect
+    const ticketWrapper = document.getElementById('ticket');
+    document.addEventListener('mousemove', (e) => {
+      if(ticketWrapper.classList.contains('flipped')) return;
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+      ticketWrapper.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+
+    document.addEventListener('mouseleave', () => { ticketWrapper.style.transform = `rotateY(0deg) rotateX(0deg)`; });
+
+    // 3. Click to Flip
+    ticketWrapper.addEventListener('click', function() {
+      this.classList.toggle('flipped');
+      this.style.transform = `rotateY(0deg) rotateX(0deg)`; // Reset tilt on flip
+    });
+
+    // 4. Final Redirect Action
+    function enterTheatre(e) {
+      e.stopPropagation();
+      const meetLink = localStorage.getItem('meetLink') || 'https://meet.google.com';
+      window.location.href = meetLink; 
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petals & Popcorn</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Cinzel:wght@400;700&family=Nunito:wght@500&family=Pacifico&family=Dancing+Script:wght@700&family=Style+Script&display=swap');
+
+    :root {
+      --bg: #050505;
+      --gold: #D4AF37;
+      --text: #FFFFFF;
+      --secondary: #BDBDBD;
+      --accent: #C62828;
+    }
+
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* --- 1. CINEMA ARRIVAL --- */
+    #cinema-container {
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .theater-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: calc(100vw * (558 / 1024));
+      margin-left: -50vw;
+      margin-top: calc(-50vw * (558 / 1024));
+      transform-origin: 52.29% 37.81%;
+      /* Center of the black projector screen */
+      will-change: transform;
+    }
+
+    @media (max-aspect-ratio: 1024/558) {
+      .theater-wrapper {
+        height: 100vh;
+        width: calc(100vh * (1024 / 558));
+        margin-top: -50vh;
+        margin-left: calc(-50vh * (1024 / 558));
+      }
+    }
+
+    .theater-bg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .screen-anchor {
+      position: absolute;
+      left: 30.86%;
+      top: 16.31%;
+      width: 42.87%;
+      height: 43.01%;
+      pointer-events: none;
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.25), 0 0 80px rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      container-type: inline-size;
+    }
+
+    .easter-egg-zone {
+      position: absolute;
+      cursor: pointer;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0);
+      /* Invisible but clickable */
+      transition: background 0.3s ease;
+    }
+
+    #seat-A23 {
+      left: 10%;
+      top: 55%;
+      width: 30%;
+      height: 45%;
+    }
+
+    #seat-Aaron {
+      left: 60%;
+      top: 55%;
+      width: 30%;
+      height: 45%;
+    }
+
+    #popcorn-table {
+      left: 43%;
+      top: 72%;
+      width: 14%;
+      height: 28%;
+    }
+
+    #projector {
+      left: 45%;
+      top: 0%;
+      width: 10%;
+      height: 10%;
+    }
+
+    /* --- 2. NETFLIX UI --- */
+    .streaming-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg);
+      padding: 30px 40px;
+      box-sizing: border-box;
+      pointer-events: none;
+      overflow-y: auto;
+      z-index: 20;
+      /* Initial fallback clip path updated to align with new screen specs */
+      clip-path: inset(16.31% 26.27% 40.68% 30.86% round 4px);
+      will-change: clip-path;
+    }
+
+    .screen-welcome {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.26) 0%, rgba(212, 175, 55, 0.15) 35%, #050505 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 22;
+      pointer-events: none;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .story-title-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 0.85;
+      padding: 20px 40px;
+      margin-left: -25px;
+      /* Shift text 25px to the left */
+    }
+
+    .word-petals-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .word-petals {
+      font-family: 'Style Script', 'Pacifico', cursive;
+      font-size: 5.75rem;
+      /* 15% bigger text */
+      color: #F8F1E7;
+      text-shadow: 0 0 18px rgba(248, 241, 231, 0.45), 2px 3px 8px rgba(0, 0, 0, 0.9);
+      /* 15% bigger shadow glow */
+      margin: 0;
+      position: relative;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .word-and {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.53rem;
+      /* 15% bigger text */
+      color: #F8F1E7;
+      text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.8);
+      margin: 5px 0;
+      font-weight: 700;
+      position: relative;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .word-popcorn-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .word-popcorn {
+      font-family: 'Style Script', 'Pacifico', cursive;
+      font-size: 5.75rem;
+      /* 15% bigger text */
+      color: #F8F1E7;
+      text-shadow: 0 0 18px rgba(248, 241, 231, 0.45), 2px 3px 8px rgba(0, 0, 0, 0.9);
+      /* 15% bigger shadow glow */
+      margin: 0;
+      position: relative;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+
+
+    .sparkle {
+      position: absolute;
+      color: #D4AF37;
+      font-size: 1.2rem;
+      pointer-events: none;
+      opacity: 0;
+      animation: sparkleFloat var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+      text-shadow: 0 0 5px rgba(212, 175, 55, 0.8);
+      z-index: 3;
+    }
+
+    @keyframes sparkleFloat {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      80% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      color: var(--gold);
+      margin: 0;
+      font-family: 'Cinzel', serif;
+    }
+
+    nav div {
+      display: flex;
+      gap: 30px;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      cursor: pointer;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+    }
+
+    nav div span {
+      transition: color 0.3s ease;
+    }
+
+    nav div span:hover {
+      color: var(--text);
+    }
+
+    .nav-rate-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-rate-btn:hover {
+      background: var(--gold);
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* Heart badge for Aaron & Aruni Picks */
+    .heart-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 30px;
+      height: 30px;
+      background: rgba(198, 40, 40, 0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(198, 40, 40, 0.4);
+      animation: heartPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    /* Rating Modal */
+    #rating-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+
+    #rating-modal.active {
+      display: flex;
+    }
+
+    .rating-card {
+      background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      padding: 40px 50px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.08);
+      max-width: 400px;
+      animation: ratingSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes ratingSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .rating-card h3 {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      margin: 0 0 8px 0;
+    }
+
+    .rating-card p {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: var(--secondary);
+      font-size: 0.9rem;
+      margin: 0 0 25px 0;
+    }
+
+    .stars-container {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 2.5rem;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.2s ease;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: var(--gold);
+      transform: scale(1.2);
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    }
+
+    .rating-thank-you {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      display: none;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .rating-close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .rating-close-btn:hover {
+      color: var(--text);
+    }
+
+    .hero-video-banner {
+      margin-top: 30px;
+      width: 100%;
+      height: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.05);
+    }
+
+    .hero-video-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, transparent 50%, rgba(5, 5, 5, 0.95) 100%),
+        linear-gradient(90deg, rgba(5, 5, 5, 0.5) 0%, transparent 50%, rgba(5, 5, 5, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    /* --- 3. MOVIE ROWS --- */
+    .movie-section {
+      margin-top: 40px;
+    }
+
+    .row-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      /* Reduced from 15px to bring list closer */
+      padding-left: 20px;
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 25px;
+      overflow-x: auto;
+      padding: 5px 20px 30px 20px;
+      /* Reduced top padding from 20px to 5px */
+      scrollbar-width: none;
+    }
+
+    .cards-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .movie-card {
+      min-width: 356px;
+      width: 356px;
+      height: 200px;
+      background: #111;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow: hidden;
+      border: 1px solid transparent;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.05) translateY(-10px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15), 0 0 20px rgba(212, 175, 55, 0.1);
+      z-index: 10;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transition: opacity 0.5s ease;
+      z-index: 1;
+    }
+
+    .card-mcu-1-bg {
+      background: linear-gradient(180deg, rgba(20, 40, 90, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #0D47A1 0%, #B71C1C 100%);
+    }
+
+    .card-mcu-2-bg {
+      background: linear-gradient(180deg, rgba(120, 80, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFD700 0%, #1A237E 100%);
+    }
+
+    .card-mcu-3-bg {
+      background: linear-gradient(180deg, rgba(150, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFC107 0%, #B71C1C 100%);
+    }
+
+    .card-mcu-4-bg {
+      background: linear-gradient(180deg, rgba(180, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFB300 0%, #880E4F 100%);
+    }
+
+    .card-mcu-5-bg {
+      background: linear-gradient(180deg, rgba(20, 100, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #4CAF50 0%, #311B92 100%);
+    }
+
+    .card-mcu-6-bg {
+      background: linear-gradient(180deg, rgba(20, 60, 100, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #00E5FF 0%, #37474F 100%);
+    }
+
+    .card-mcu-7-bg {
+      background: linear-gradient(180deg, rgba(20, 80, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #00B0FF 0%, #FF8F00 100%);
+    }
+
+    .card-mcu-8-bg {
+      background: linear-gradient(180deg, rgba(100, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #DD2C00 0%, #212121 100%);
+    }
+
+    .card-mcu-9-bg {
+      background: linear-gradient(180deg, rgba(150, 60, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF3D00 0%, #263238 100%);
+    }
+
+    .card-mcu-10-bg {
+      background: linear-gradient(180deg, rgba(20, 50, 90, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #1565C0 0%, #1A0D00 100%);
+    }
+
+    .card-mcu-11-bg {
+      background: linear-gradient(180deg, rgba(120, 20, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #E040FB 0%, #00B8D4 100%);
+    }
+
+    .card-mcu-12-bg {
+      background: linear-gradient(180deg, rgba(200, 40, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF4081 0%, #00E676 100%);
+    }
+
+    .card-mcu-13-bg {
+      background: linear-gradient(180deg, rgba(100, 100, 100, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #CFD8DC 0%, #D50000 100%);
+    }
+
+    .card-mcu-14-bg {
+      background: linear-gradient(180deg, rgba(180, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF1744 0%, #000 100%);
+    }
+
+    .card-mcu-15-bg {
+      background: linear-gradient(180deg, rgba(80, 40, 80, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #2979FF 0%, #FF1744 100%);
+    }
+
+    .card-mcu-16-bg {
+      background: linear-gradient(180deg, rgba(150, 10, 10, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #D50000 0%, #111111 100%);
+    }
+
+    .card-mcu-17-bg {
+      background: linear-gradient(180deg, rgba(80, 20, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #AA00FF 0%, #FFD700 100%);
+    }
+
+    .card-mcu-18-bg {
+      background: linear-gradient(180deg, rgba(200, 40, 40, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF1744 0%, #2979FF 100%);
+    }
+
+    .card-mcu-19-bg {
+      background: linear-gradient(180deg, rgba(180, 80, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF6D00 0%, #00C853 100%);
+    }
+
+    .card-mcu-20-bg {
+      background: linear-gradient(180deg, rgba(200, 100, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #00E5FF 0%, #FFEA00 100%);
+    }
+
+    .card-mcu-21-bg {
+      background: linear-gradient(180deg, rgba(120, 100, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFD600 0%, #D50000 100%);
+    }
+
+    .card-mcu-22-bg {
+      background: linear-gradient(180deg, rgba(100, 20, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFD700 0%, #3F1D56 100%);
+    }
+
+    .card-mcu-23-bg {
+      background: linear-gradient(180deg, rgba(20, 80, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #00B0FF 0%, #212121 100%);
+    }
+
+    .card-mcu-24-bg {
+      background: linear-gradient(180deg, rgba(180, 120, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFAB00 0%, #00796B 100%);
+    }
+
+    .card-mcu-25-bg {
+      background: linear-gradient(180deg, rgba(150, 110, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFC400 0%, #006064 100%);
+    }
+
+    .card-mcu-26-bg {
+      background: linear-gradient(180deg, rgba(200, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF1744 0%, #3F51B5 100%);
+    }
+
+    .card-mcu-27-bg {
+      background: linear-gradient(180deg, rgba(200, 80, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF9100 0%, #2979FF 100%);
+    }
+
+    .card-mcu-28-bg {
+      background: linear-gradient(180deg, rgba(150, 10, 60, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #D50000 0%, #4A148C 100%);
+    }
+
+    .card-mcu-29-bg {
+      background: linear-gradient(180deg, rgba(220, 20, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FF4081 0%, #00E5FF 100%);
+    }
+
+    .card-mcu-30-bg {
+      background: linear-gradient(180deg, rgba(20, 60, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #0D47A1 0%, #4A148C 100%);
+    }
+
+    .card-mcu-31-bg {
+      background: linear-gradient(180deg, rgba(100, 20, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #E040FB 0%, #00E5FF 100%);
+    }
+
+    .card-mcu-32-bg {
+      background: linear-gradient(180deg, rgba(20, 80, 150, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #2979FF 0%, #D50000 100%);
+    }
+
+    .card-mcu-33-bg {
+      background: linear-gradient(180deg, rgba(120, 40, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #E040FB 0%, #FFD700 100%);
+    }
+
+    .card-mcu-34-bg {
+      background: linear-gradient(180deg, rgba(150, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #D50000 0%, #FFEA00 100%);
+    }
+
+    .card-mcu-35-bg {
+      background: linear-gradient(180deg, rgba(20, 50, 100, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #1565C0 0%, #B71C1C 100%);
+    }
+
+    .card-mcu-36-bg {
+      background: linear-gradient(180deg, rgba(100, 80, 50, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #FFAB00 0%, #37474F 100%);
+    }
+
+    .card-mcu-37-bg {
+      background: linear-gradient(180deg, rgba(20, 80, 120, 0.4) 0%, rgba(5, 5, 5, 0.95) 80%), radial-gradient(circle at 50% 30%, #00E5FF 0%, #FFC107 100%);
+    }
+
+
+
+    .card-info {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 15px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.4) 60%, transparent 100%);
+      z-index: 3;
+      transition: background 0.4s ease;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+      color: var(--gold);
+      font-family: 'Poppins', sans-serif;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+      max-width: 75%;
+      transition: transform 0.4s ease;
+    }
+
+    .card-desc {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: #cccccc;
+      margin: 4px 0 8px 0;
+      transition: opacity 0.4s ease;
+      opacity: 0.85;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      max-width: 85%;
+    }
+
+    .card-meta {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: #bbb;
+      margin: 0;
+      display: flex;
+      gap: 15px;
+      transition: opacity 0.4s ease;
+    }
+
+    .buy-btn {
+      position: absolute;
+      right: 15px;
+      bottom: 15px;
+      width: auto;
+      padding: 8px 16px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      border-radius: 20px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.2s ease;
+      font-size: 0.8rem;
+    }
+
+    /* Hover states */
+    .movie-card:hover .card-info {
+      background: linear-gradient(to top, rgba(5, 5, 5, 0.7) 0%, rgba(5, 5, 5, 0.2) 50%, transparent 100%);
+    }
+
+    .movie-card:hover .card-title {
+      transform: translateY(-5px);
+    }
+
+    .movie-card:hover .buy-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .movie-card:hover .buy-btn:hover {
+      transform: scale(1.05);
+      background: #fff;
+    }
+
+    /* --- 4. PRINTING MODAL --- */
+    #print-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(5, 5, 5, 0.98);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .printing-text {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 4px;
+      margin-bottom: 40px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .printer {
+      width: 250px;
+      height: 12px;
+      background: #000;
+      border-radius: 10px;
+      box-shadow: inset 0 5px 10px rgba(0, 0, 0, 1), 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .emerging-ticket {
+      width: 200px;
+      height: 0px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      border: 1px solid var(--gold);
+      border-top: none;
+      margin-top: -6px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .animate-print {
+      animation: printOut 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes printOut {
+      0% {
+        height: 0px;
+      }
+
+      100% {
+        height: 320px;
+      }
+    }
+
+    /* --- COMIC BOOK STYLE SCROLL BOX --- */
+    .comic-scroll-wrapper {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      z-index: 100;
+      animation: comic-bounce 2s infinite ease-in-out;
+      pointer-events: auto !important;
+    }
+
+    .comic-scroll-box {
+      background: var(--gold);
+      color: #000;
+      border: 3px solid #000;
+      padding: 10px 22px;
+      font-family: 'Bangers', 'Impact', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 6px 6px 0px #000;
+      transform: rotate(-3deg) skew(-5deg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .comic-scroll-box:hover {
+      transform: scale(1.08) rotate(2deg) skew(-5deg);
+      box-shadow: 8px 8px 0px #000;
+    }
+
+    .comic-scroll-box::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      right: 30px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 15px 12px 0 0;
+      border-color: var(--gold) transparent transparent transparent;
+      z-index: 101;
+    }
+
+    .comic-scroll-box::before {
+      content: '';
+      position: absolute;
+      bottom: -19px;
+      right: 28px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 18px 15px 0 0;
+      border-color: #000 transparent transparent transparent;
+      z-index: 99;
+    }
+
+    @keyframes comic-bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Landing Experience -->
+  <section id="cinema-container">
+    <div class="theater-wrapper">
+      <video src="make_it_a_little_dimly_lit_pri.mp4" class="theater-bg" autoplay loop muted playsinline></video>
+      <div class="screen-anchor">
+        <!-- Welcome Presentation Slide (covers the screen inside the screen boundaries) -->
+        <div class="screen-welcome" id="welcomeText">
+          <!-- Floating Sparkles -->
+          <span class="sparkle"
+            style="top: 20%; left: 15%; --dx: 15px; --dy: -45px; --dur: 5s; --delay: 0s; --rot: 45deg;">✦</span>
+          <span class="sparkle"
+            style="top: 75%; left: 20%; --dx: -25px; --dy: -35px; --dur: 4.2s; --delay: 1.5s; --rot: -30deg;">✦</span>
+          <span class="sparkle"
+            style="top: 25%; left: 80%; --dx: 20px; --dy: -50px; --dur: 6s; --delay: 0.5s; --rot: 90deg;">✦</span>
+          <span class="sparkle"
+            style="top: 80%; left: 75%; --dx: -15px; --dy: -40px; --dur: 5.5s; --delay: 2s; --rot: 60deg;">✦</span>
+          <span class="sparkle"
+            style="top: 15%; left: 48%; --dx: -12px; --dy: -30px; --dur: 4.8s; --delay: 3s; --rot: -45deg;">✦</span>
+          <span class="sparkle"
+            style="top: 50%; left: 85%; --dx: 18px; --dy: -25px; --dur: 5.2s; --delay: 1s; --rot: 15deg;">✦</span>
+          <span class="sparkle"
+            style="top: 60%; left: 10%; --dx: -20px; --dy: -40px; --dur: 4.5s; --delay: 2.2s; --rot: -15deg;">✦</span>
+          <span class="sparkle"
+            style="top: 45%; left: 40%; --dx: 12px; --dy: -50px; --dur: 5s; --delay: 0.8s; --rot: 30deg;">✦</span>
+
+          <div class="story-title-container">
+            <!-- Word Petals -->
+            <div class="word-petals-wrapper">
+              <div class="word-petals">Petals</div>
+            </div>
+
+            <div class="word-and">and</div>
+
+            <!-- Word Popcorn -->
+            <div class="word-popcorn-wrapper">
+              <div class="word-popcorn">Popcorn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Easter Eggs -->
+      <div id="seat-A23" class="easter-egg-zone" title="Seat A23"></div>
+      <div id="seat-Aaron" class="easter-egg-zone" title="Aaron's Seat"></div>
+      <div id="popcorn-table" class="easter-egg-zone" title="Popcorn & Bubbly"></div>
+      <div id="projector" class="easter-egg-zone" title="Projector Room"></div>
+    </div>
+  </section>
+
+  <!-- Netflix UI Layer -->
+  <div class="streaming-ui" id="streamingUI">
+    <nav>
+      <h2>PETALS AND POPCORN</h2>
+      <div>
+        <span id="nav-home">Home</span><span id="nav-movies">Movies</span><button class="nav-rate-btn" id="nav-rate">⭐
+          Rate Us</button>
+      </div>
+    </nav>
+
+    <div class="hero-video-banner" id="hero-banner">
+      <video class="hero-video-bg" src="Marvel%20Opening%20Theme%20-%20AM%20Clips%20(800p).mp4" autoplay loop muted
+        playsinline></video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <!-- Movie Rows -->
+    <div id="movie-rows-container"></div>
+  </div>
+
+  <!-- Dummy scroll section -->
+  <div style="height: 120vh;"></div>
+
+  <!-- Printing Modal -->
+  <div id="print-modal">
+    <h2 class="printing-text">Printing Ticket...</h2>
+    <div class="printer"></div>
+    <div class="emerging-ticket" id="anim-ticket">
+      <div style="padding: 20px; text-align: center; color: var(--gold); font-family: 'Cinzel', serif;">
+        <p style="margin-top: 80px; letter-spacing: 2px;">ADMIT ONE</p>
+        <p id="modal-movie-title" style="color: #fff; font-size: 1.2rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="printer-sound" src="assets/music/ticket-print.mp3"></audio>
+
+  <!-- Rating Modal -->
+  <div id="rating-modal">
+    <button class="rating-close-btn" id="rating-close">&times;</button>
+    <div class="rating-card">
+      <h3>Rate Your Experience</h3>
+      <p>How much are you loving Petals & Popcorn?</p>
+      <div class="stars-container" id="stars-container">
+        <button class="star-btn" data-star="1">&#9733;</button>
+        <button class="star-btn" data-star="2">&#9733;</button>
+        <button class="star-btn" data-star="3">&#9733;</button>
+        <button class="star-btn" data-star="4">&#9733;</button>
+        <button class="star-btn" data-star="5">&#9733;</button>
+      </div>
+      <div class="rating-thank-you" id="rating-thanks">Thank you for your love! 💛</div>
+    </div>
+  </div>
+
+  <!-- Comic Book Style Scroll Indicator -->
+  <div id="scroll-indicator" class="comic-scroll-wrapper">
+    <div class="comic-scroll-box">
+      scroll
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Define the movies database
+    const moviesDb = [
+      {
+        title: "Captain America: The First Avenger",
+        videoId: "JerVrbLldXw",
+        bgClass: "card-mcu-1-bg",
+        desc: "Steve Rogers, a rejected soldier, transforms into a patriotic super-soldier fighting for freedom.",
+        duration: "2h 4m",
+        year: "2011",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Captain Marvel",
+        videoId: "Z1BCujX3pw8",
+        bgClass: "card-mcu-2-bg",
+        desc: "Carol Danvers discovers her cosmic power when Earth becomes caught in an intergalactic alien war.",
+        duration: "2h 3m",
+        year: "2019",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Iron Man",
+        videoId: "8ugaeA-nMTc",
+        bgClass: "card-mcu-3-bg",
+        desc: "Billionaire industrialist Tony Stark constructs a high-tech suit of armor to combat global terrorism.",
+        duration: "2h 6m",
+        year: "2008",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Iron Man 2",
+        videoId: "BoohRoVA9WQ",
+        bgClass: "card-mcu-4-bg",
+        desc: "With his superhero identity revealed, Tony Stark must confront a deadly threat from his family's past.",
+        duration: "2h 4m",
+        year: "2010",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "The Incredible Hulk",
+        videoId: "xbqNb2PFKKA",
+        bgClass: "card-mcu-5-bg",
+        desc: "Bruce Banner searches desperately for a cure to his gamma-powered mutation while pursued by the military.",
+        duration: "1h 52m",
+        year: "2008",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Thor",
+        videoId: "JOddp-nlNvQ",
+        bgClass: "card-mcu-6-bg",
+        desc: "Banished to Earth by Odin, the arrogant God of Thunder must prove himself worthy to reclaim Mjolnir.",
+        duration: "1h 55m",
+        year: "2011",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "The Avengers",
+        videoId: "eOrNdBpGMv8",
+        bgClass: "card-mcu-7-bg",
+        desc: "Nick Fury unites a team of extraordinary heroes to stop Loki from conquering Earth with an alien army.",
+        duration: "2h 23m",
+        year: "2012",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Thor: The Dark World",
+        videoId: "npvJ9FTgZbM",
+        bgClass: "card-mcu-8-bg",
+        desc: "Thor partners with Loki to defend the Nine Realms from dark elves seeking the Aether's destructive power.",
+        duration: "1h 52m",
+        year: "2013",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Iron Man 3",
+        videoId: "2CzoSeClcw0",
+        bgClass: "card-mcu-9-bg",
+        desc: "Tony Stark faces the mysterious Mandarin, fighting to protect his loved ones while suffering from PTSD.",
+        duration: "2h 10m",
+        year: "2013",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Captain America: The Winter Soldier",
+        videoId: "tbayiPxkUMM",
+        bgClass: "card-mcu-10-bg",
+        desc: "Steve Rogers uncovers a deep conspiracy inside S.H.I.E.L.D. and faces a deadly assassin from his past.",
+        duration: "2h 16m",
+        year: "2014",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Guardians of the Galaxy",
+        videoId: "d96cjJhvlMA",
+        bgClass: "card-mcu-11-bg",
+        desc: "A group of space-faring misfits unites to stop Ronan the Accuser from destroying the galaxy using an Orb.",
+        duration: "2h 1m",
+        year: "2014",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Guardians of the Galaxy Vol. 2",
+        videoId: "dW1BIid8Osg",
+        bgClass: "card-mcu-12-bg",
+        desc: "The Guardians travel the cosmos to uncover the cosmic mystery of Peter Quill's celestial lineage.",
+        duration: "2h 16m",
+        year: "2017",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Avengers: Age of Ultron",
+        videoId: "tmeOjFno6Do",
+        bgClass: "card-mcu-13-bg",
+        desc: "The Avengers battle Ultron, an rogue AI born of Tony Stark's fears who plans to eradicate humanity.",
+        duration: "2h 21m",
+        year: "2015",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Ant-Man",
+        videoId: "pWdKf3MneyI",
+        bgClass: "card-mcu-14-bg",
+        desc: "Thief Scott Lang inherits a super-suit that allows him to shrink in size while increasing in strength.",
+        duration: "1h 57m",
+        year: "2015",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Captain America: Civil War",
+        videoId: "dKrVegVI0Us",
+        bgClass: "card-mcu-15-bg",
+        desc: "Government oversight splits the Avengers into two factions, led by Steve Rogers and Tony Stark.",
+        duration: "2h 27m",
+        year: "2016",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Black Widow",
+        videoId: "ybji16u608U",
+        bgClass: "card-mcu-16-bg",
+        desc: "Natasha Romanoff confronts a dangerous conspiracy and re-evaluates her relationships before joining the Avengers.",
+        duration: "2h 14m",
+        year: "2021",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Black Panther",
+        videoId: "xjDjIWPwcPU",
+        bgClass: "card-mcu-17-bg",
+        desc: "T'Challa returns to Wakanda to take the throne, facing a challenger who seeks to ignite a global revolution.",
+        duration: "2h 14m",
+        year: "2018",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Spider-Man: Homecoming",
+        videoId: "rk-dF1lIbIg",
+        bgClass: "card-mcu-18-bg",
+        desc: "Under Tony Stark's guidance, Peter Parker tries to balance high school life with stopping the Vulture.",
+        duration: "2h 13m",
+        year: "2017",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Doctor Strange",
+        videoId: "HSzx-zryEgM",
+        bgClass: "card-mcu-19-bg",
+        desc: "A car crash ends Stephen Strange's surgical career, leading him to learn magic and protect reality.",
+        duration: "1h 55m",
+        year: "2016",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Thor: Ragnarok",
+        videoId: "ue80QwXMRHg",
+        bgClass: "card-mcu-20-bg",
+        desc: "Thor is trapped on a trash planet and must battle the Hulk to escape and save Asgard from Hela.",
+        duration: "2h 10m",
+        year: "2017",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Ant-Man and the Wasp",
+        videoId: "UUkn-enk2RU",
+        bgClass: "card-mcu-21-bg",
+        desc: "Scott Lang teams up with Hope van Dyne and Hank Pym on an urgent mission in the Quantum Realm.",
+        duration: "1h 58m",
+        year: "2018",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Avengers: Infinity War",
+        videoId: "6ZfuNTqbHE8",
+        bgClass: "card-mcu-22-bg",
+        desc: "The Avengers unite with the Guardians of the Galaxy to prevent Thanos from collecting the Infinity Stones.",
+        duration: "2h 29m",
+        year: "2018",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Avengers: Endgame",
+        videoId: "TcMBFSGVi1c",
+        bgClass: "card-mcu-23-bg",
+        desc: "The surviving Avengers gather for a desperate, final stand to undo Thanos' devastation.",
+        duration: "3h 1m",
+        year: "2019",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Shang-Chi and the Legend of the Ten Rings",
+        videoId: "8YjFbMbfXaQ",
+        bgClass: "card-mcu-24-bg",
+        desc: "Shang-Chi is drawn back into his father's mysterious Ten Rings organization and must face his past.",
+        duration: "2h 12m",
+        year: "2021",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Eternals",
+        videoId: "x_me3xsvDgk",
+        bgClass: "card-mcu-25-bg",
+        desc: "A race of immortal beings who lived on Earth for thousands of years emerge to protect it from Deviants.",
+        duration: "2h 36m",
+        year: "2021",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Spider-Man: Far From Home",
+        videoId: "Nt9L1jCKGnE",
+        bgClass: "card-mcu-26-bg",
+        desc: "Peter Parker's European school trip is disrupted when Nick Fury recruits him to fight elemental threats.",
+        duration: "2h 9m",
+        year: "2019",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Spider-Man: No Way Home",
+        videoId: "JfVOs4VSpmA",
+        bgClass: "card-mcu-27-bg",
+        desc: "Spider-Man seeks Doctor Strange's help, but a botched spell tears open the multiverse, unleashing classic villains.",
+        duration: "2h 28m",
+        year: "2021",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Doctor Strange in the Multiverse of Madness",
+        videoId: "aWzlQ2N6qqg",
+        bgClass: "card-mcu-28-bg",
+        desc: "Strange travels into the multiverse to protect America Chavez from a corruption-mad Wanda Maximoff.",
+        duration: "2h 6m",
+        year: "2022",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Thor: Love and Thunder",
+        videoId: "Go8nTmfrQd8",
+        bgClass: "card-mcu-29-bg",
+        desc: "Thor goes on a journey of self-discovery, interrupted by Gorr the God Butcher and Jane Foster as Mighty Thor.",
+        duration: "1h 59m",
+        year: "2022",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Black Panther: Wakanda Forever",
+        videoId: "_Z3QKkl1WyM",
+        bgClass: "card-mcu-30-bg",
+        desc: "Queen Ramonda and Shuri fight to protect Wakanda from Namor's underwater nation following T'Challa's death.",
+        duration: "2h 41m",
+        year: "2022",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Ant-Man and the Wasp: Quantumania",
+        videoId: "ZlNFpri-Y40",
+        bgClass: "card-mcu-31-bg",
+        desc: "The Lang and Pym families are sucked into the Quantum Realm, confronting Kang the Conqueror.",
+        duration: "2h 4m",
+        year: "2023",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Guardians of the Galaxy Vol. 3",
+        videoId: "u3V5KDHRQvk",
+        bgClass: "card-mcu-32-bg",
+        desc: "The Guardians embark on a high-stakes mission to save Rocket's life from his creator, the High Evolutionary.",
+        duration: "2h 30m",
+        year: "2023",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "The Marvels",
+        videoId: "wS_qbDztgVY",
+        bgClass: "card-mcu-33-bg",
+        desc: "Carol Danvers, Kamala Khan, and Monica Rambeau team up after their powers become entangled.",
+        duration: "1h 45m",
+        year: "2023",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Deadpool & Wolverine",
+        videoId: "73_1biulkYk",
+        bgClass: "card-mcu-34-bg",
+        desc: "Deadpool is pulled from his peaceful life by the TVA and teams up with Wolverine on a multiversal mission.",
+        duration: "2h 8m",
+        year: "2024",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Captain America: Brave New World",
+        videoId: "1pHDWnXmK7Y",
+        bgClass: "card-mcu-35-bg",
+        desc: "Sam Wilson assumes the mantle of Captain America, navigating a complex international crisis.",
+        duration: "2h 5m",
+        year: "2025",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "Thunderbolts*",
+        videoId: "hUUszE29jS0",
+        bgClass: "card-mcu-36-bg",
+        desc: "A team of antiheroes and former villains is assembled by the government for black-ops missions.",
+        duration: "2h 10m",
+        year: "2025",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      },
+      {
+        title: "The Fantastic Four: First Steps",
+        videoId: "pAsmrKyMqaA",
+        bgClass: "card-mcu-37-bg",
+        desc: "In a retro-futuristic 1960s universe, the Fantastic Four must protect Earth from Galactus.",
+        duration: "2h 15m",
+        year: "2025",
+        ticketUrl: "https://meet.google.com/hia-yuex-ozj"
+      }
+    ];
+
+    // Special categories that need custom handling
+    const aaronAruniPicks = [
+      "Avengers: Infinity War", "Avengers: Endgame", "Thor: Ragnarok",
+      "Spider-Man: No Way Home", "Guardians of the Galaxy", "Black Panther",
+      "Captain America: Civil War", "Doctor Strange"
+    ];
+
+    // Generate random 5 for Perfect for Tonight
+    function getRandomPicks(count) {
+      const shuffled = [...moviesDb].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, count).map(m => m.title);
+    }
+
+    const categories = {
+      "Perfect for Tonight": "__RANDOM_5__",
+      "Aaron & Aruni Picks": "__HEART_BADGES__",
+      "Marvel Cinematic Universe": moviesDb.map(m => m.title),
+      "Infinity Saga": [
+        "Iron Man", "Iron Man 2", "The Incredible Hulk", "Thor", "Captain America: The First Avenger",
+        "The Avengers", "Iron Man 3", "Thor: The Dark World", "Captain America: The Winter Soldier",
+        "Guardians of the Galaxy", "Guardians of the Galaxy Vol. 2", "Avengers: Age of Ultron",
+        "Ant-Man", "Captain America: Civil War", "Doctor Strange", "Spider-Man: Homecoming",
+        "Thor: Ragnarok", "Black Panther", "Avengers: Infinity War", "Ant-Man and the Wasp",
+        "Captain Marvel", "Avengers: Endgame", "Spider-Man: Far From Home"
+      ],
+      "Multiverse Saga": [
+        "Black Widow", "Shang-Chi and the Legend of the Ten Rings", "Eternals", "Spider-Man: No Way Home",
+        "Doctor Strange in the Multiverse of Madness", "Thor: Love and Thunder", "Black Panther: Wakanda Forever",
+        "Ant-Man and the Wasp: Quantumania", "Guardians of the Galaxy Vol. 3", "The Marvels",
+        "Deadpool & Wolverine", "Captain America: Brave New World", "Thunderbolts*", "The Fantastic Four: First Steps"
+      ],
+      "Spider-Verse": [
+        "Captain America: Civil War", "Spider-Man: Homecoming", "Avengers: Infinity War",
+        "Avengers: Endgame", "Spider-Man: Far From Home", "Spider-Man: No Way Home"
+      ],
+      "Heroes Assemble": [
+        "The Avengers", "Avengers: Age of Ultron", "Captain America: Civil War",
+        "Avengers: Infinity War", "Avengers: Endgame", "Thunderbolts*"
+      ],
+      "Origin Stories": [
+        "Iron Man", "Captain America: The First Avenger", "Captain Marvel", "Thor",
+        "Black Panther", "Doctor Strange", "Shang-Chi and the Legend of the Ten Rings", "Ant-Man"
+      ],
+      "Guardians Collection": [
+        "Guardians of the Galaxy", "Guardians of the Galaxy Vol. 2", "Guardians of the Galaxy Vol. 3"
+      ],
+      "Thor Collection": [
+        "Thor", "Thor: The Dark World", "Thor: Ragnarok", "Thor: Love and Thunder"
+      ],
+      "Captain America Collection": [
+        "Captain America: The First Avenger", "Captain America: The Winter Soldier",
+        "Captain America: Civil War", "Captain America: Brave New World"
+      ],
+      "Iron Man Collection": [
+        "Iron Man", "Iron Man 2", "Iron Man 3"
+      ],
+      "Ant-Man Collection": [
+        "Ant-Man", "Ant-Man and the Wasp", "Ant-Man and the Wasp: Quantumania"
+      ],
+      "Multiverse Madness": [
+        "Spider-Man: No Way Home", "Doctor Strange in the Multiverse of Madness",
+        "Deadpool & Wolverine", "The Fantastic Four: First Steps"
+      ],
+      "Earth Heroes": [
+        "Iron Man", "Iron Man 2", "Iron Man 3", "Captain America: The First Avenger",
+        "Captain America: The Winter Soldier", "Captain America: Civil War",
+        "Captain America: Brave New World", "Black Widow", "Black Panther",
+        "Black Panther: Wakanda Forever", "Shang-Chi and the Legend of the Ten Rings",
+        "Spider-Man: Homecoming", "Spider-Man: Far From Home", "Spider-Man: No Way Home"
+      ],
+      "Cosmic Adventures": [
+        "Captain Marvel", "Thor", "Thor: The Dark World", "Thor: Ragnarok", "Thor: Love and Thunder",
+        "Guardians of the Galaxy", "Guardians of the Galaxy Vol. 2", "Guardians of the Galaxy Vol. 3",
+        "Eternals", "The Marvels", "The Fantastic Four: First Steps"
+      ],
+      "Quips & Chaos": [
+        "Guardians of the Galaxy", "Guardians of the Galaxy Vol. 2", "Guardians of the Galaxy Vol. 3",
+        "Thor: Ragnarok", "Thor: Love and Thunder", "Ant-Man", "Ant-Man and the Wasp",
+        "Deadpool & Wolverine"
+      ],
+      "Grit & Glory": [
+        "Captain America: The Winter Soldier", "Captain America: Civil War", "Black Widow",
+        "Black Panther: Wakanda Forever", "Captain America: Brave New World"
+      ]
+    };
+
+    function renderMovieRows() {
+      const container = document.getElementById('movie-rows-container');
+      container.innerHTML = '';
+
+      for (const [categoryName, movieTitlesRaw] of Object.entries(categories)) {
+        let movieTitles;
+        let showHeartBadge = false;
+
+        if (movieTitlesRaw === "__RANDOM_5__") {
+          movieTitles = getRandomPicks(5);
+        } else if (movieTitlesRaw === "__HEART_BADGES__") {
+          movieTitles = aaronAruniPicks;
+          showHeartBadge = true;
+        } else {
+          movieTitles = movieTitlesRaw;
+        }
+
+        const section = document.createElement('div');
+        section.className = 'movie-section';
+
+        const h3 = document.createElement('h3');
+        h3.className = 'row-title';
+        h3.textContent = categoryName;
+        section.appendChild(h3);
+
+        const cardsContainer = document.createElement('div');
+        cardsContainer.className = 'cards-container';
+
+        movieTitles.forEach(title => {
+          const m = moviesDb.find(item => item.title === title);
+          if (!m) {
+            console.warn(`Movie not found in database: "${title}"`);
+            return;
+          }
+
+          const card = document.createElement('div');
+          card.className = 'movie-card';
+          card.setAttribute('data-video-id', m.videoId);
+
+          const heartBadgeHTML = showHeartBadge ? `<div class="heart-badge">❤️</div>` : '';
+
+          card.innerHTML = `
+            ${heartBadgeHTML}
+            <div class="card-image ${m.bgClass}"></div>
+            <div class="card-info">
+              <h4 class="card-title">${m.title}</h4>
+              <p class="card-desc">${m.desc}</p>
+              <div class="card-meta"><span>Duration: ${m.duration}</span><span>${m.year}</span></div>
+              <button class="buy-btn" onclick="printTicket('${m.title.replace(/'/g, "\\'")}', '${m.ticketUrl}')">Buy Ticket</button>
+            </div>
+          `;
+          cardsContainer.appendChild(card);
+        });
+
+        section.appendChild(cardsContainer);
+        container.appendChild(section);
+      }
+    }
+
+    renderMovieRows();
+
+    let scrollTween;
+
+    function initZoomAnimation() {
+      if (scrollTween) {
+        scrollTween.scrollTrigger.kill();
+        scrollTween.kill();
+      }
+
+      const screenAnchor = document.querySelector('.screen-anchor');
+      const streamingUI = document.getElementById('streamingUI');
+      const theaterWrapper = document.querySelector('.theater-wrapper');
+
+      // Reset transformations to measure initial state
+      gsap.set(theaterWrapper, { scale: 1, x: 0, y: 0 });
+      gsap.set(streamingUI, { clipPath: 'none', opacity: 0 });
+      gsap.set("#welcomeText", { opacity: 1 });
+      gsap.set("#scroll-indicator", { opacity: 1, scale: 1 });
+
+      // Measure layout coordinates
+      const rect = screenAnchor.getBoundingClientRect();
+      const W_screen = rect.width;
+      const H_screen = rect.height;
+      const W_view = window.innerWidth;
+      const H_view = window.innerHeight;
+
+      // Scale to cover entire viewport
+      const S = Math.max(W_view / W_screen, H_view / H_screen);
+
+      // Coordinate matching for the screen center
+      const cx = rect.left + W_screen / 2;
+      const cy = rect.top + H_screen / 2;
+
+      const tx = W_view / 2 - cx;
+      const ty = H_view / 2 - cy;
+
+      // Initial viewport relative clipping
+      const startTop = rect.top;
+      const startRight = W_view - rect.right;
+      const startBottom = H_view - rect.bottom;
+      const startLeft = rect.left;
+
+      gsap.set(streamingUI, {
+        clipPath: `inset(${startTop}px ${startRight}px ${startBottom}px ${startLeft}px round 4px)`
+      });
+
+      // Construct timeline
+      scrollTween = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#cinema-container",
+          start: "top top",
+          end: "+=1500",
+          scrub: 1,
+          pin: true,
+          invalidateOnRefresh: true
+        }
+      });
+
+      // Scale and position theater illustration
+      scrollTween.to(theaterWrapper, {
+        scale: S,
+        x: tx,
+        y: ty,
+        ease: "power2.inOut"
+      }, 0);
+
+      // Expand clip-path to cover full page
+      scrollTween.to(streamingUI, {
+        clipPath: `inset(0px 0px 0px 0px round 0px)`,
+        ease: "power2.inOut"
+      }, 0);
+
+      // Fade in streaming UI
+      scrollTween.to(streamingUI, {
+        opacity: 1,
+        ease: "power1.inOut"
+      }, 0);
+
+      // Fade out welcome screen
+      scrollTween.to("#welcomeText", {
+        opacity: 0,
+        ease: "power1.inOut"
+      }, 0);
+
+      // Fade out scroll indicator
+      scrollTween.to("#scroll-indicator", {
+        opacity: 0,
+        scale: 0.8,
+        ease: "power1.inOut"
+      }, 0);
+
+      // Fade out background slightly early to hide illustration borders
+      scrollTween.to(theaterWrapper, {
+        opacity: 0,
+        ease: "power2.in"
+      }, 0.75);
+
+      // Enable interaction
+      scrollTween.to(streamingUI, {
+        pointerEvents: "auto",
+        duration: 0.1
+      }, 0.9);
+    }
+
+    const bgImg = document.querySelector('.theater-bg');
+    if (bgImg.tagName.toLowerCase() === 'video') {
+      if (bgImg.readyState >= 1) {
+        initZoomAnimation();
+      } else {
+        bgImg.addEventListener('loadedmetadata', initZoomAnimation);
+      }
+    } else {
+      if (bgImg.complete) {
+        initZoomAnimation();
+      } else {
+        bgImg.addEventListener('load', initZoomAnimation);
+      }
+    }
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(initZoomAnimation, 150);
+    });
+
+    // --- Ticket Printing Logic ---
+    function printTicket(movieTitle, redirectLink) {
+      document.getElementById('modal-movie-title').innerText = movieTitle;
+
+      localStorage.setItem('selectedMovie', movieTitle);
+      localStorage.setItem('meetLink', redirectLink);
+
+      const modal = document.getElementById('print-modal');
+      const ticketAnim = document.getElementById('anim-ticket');
+      const sound = document.getElementById('printer-sound');
+
+      modal.style.display = 'flex';
+      setTimeout(() => modal.style.opacity = '1', 50);
+
+      setTimeout(() => {
+        ticketAnim.classList.add('animate-print');
+        sound.play().catch(e => console.log("Audio not found, skipping."));
+      }, 500);
+
+      setTimeout(() => { window.location.href = 'ticket.html'; }, 4000);
+    }
+
+    // --- Easter Eggs ---
+    document.getElementById('seat-A23').addEventListener('click', (e) => {
+      e.stopPropagation();
+      alert('Seat A23: Reserved permanently for Aruni.');
+    });
+
+    document.getElementById('seat-Aaron').addEventListener('click', (e) => {
+      e.stopPropagation();
+      alert("Aaron's Seat: Reserved for the guy who is completely in love with Aruni.");
+    });
+
+    document.getElementById('popcorn-table').addEventListener('click', (e) => {
+      e.stopPropagation();
+      alert('Popcorn & bubbly: The perfect pairing for our story.');
+    });
+
+    document.getElementById('projector').addEventListener('click', (e) => {
+      e.stopPropagation();
+      alert('Every movie here exists because you became my favorite story.');
+    });
+
+    const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let kIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === konami[kIndex].toLowerCase() || e.key === konami[kIndex]) {
+        kIndex++;
+        if (kIndex === konami.length) {
+          alert("EASTER EGG UNLOCKED: 'Deleted Scenes' now available.");
+          kIndex = 0;
+        }
+      } else kIndex = 0;
+    });
+
+    // --- Movie Card Thumbnail Loader & Video Preview ---
+    const movieCards = document.querySelectorAll('.movie-card');
+    movieCards.forEach(card => {
+      const videoId = card.getAttribute('data-video-id');
+      if (!videoId) return;
+      const cardImage = card.querySelector('.card-image');
+      if (cardImage) {
+        cardImage.style.backgroundImage = `url('https://img.youtube.com/vi/${videoId}/hqdefault.jpg')`;
+        cardImage.style.backgroundSize = 'cover';
+        cardImage.style.backgroundPosition = 'center';
+      }
+
+      // Autoplay video preview on hover (starting at 7 seconds)
+      card.addEventListener('mouseenter', () => {
+        if (!card.querySelector('.preview-iframe')) {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'preview-iframe';
+          iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&start=7&controls=0&showinfo=0&rel=0&modestbranding=1&loop=1&playlist=${videoId}`;
+          iframe.allow = "autoplay; encrypted-media";
+          iframe.style.cssText = `
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 2;
+            pointer-events: none;
+          `;
+          const cardInfo = card.querySelector('.card-info');
+          if (cardInfo) {
+            card.insertBefore(iframe, cardInfo);
+          } else {
+            card.appendChild(iframe);
+          }
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        const iframe = card.querySelector('.preview-iframe');
+        if (iframe) {
+          iframe.remove();
+        }
+      });
+    });
+
+    // --- Nav Scroll Logic ---
+    document.getElementById('nav-home').addEventListener('click', () => {
+      document.getElementById('hero-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('nav-movies').addEventListener('click', () => {
+      document.getElementById('movie-rows-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // --- Rating Popup Logic ---
+    const ratingModal = document.getElementById('rating-modal');
+    const ratingClose = document.getElementById('rating-close');
+    const starsContainer = document.getElementById('stars-container');
+    const ratingThanks = document.getElementById('rating-thanks');
+    const starBtns = starsContainer.querySelectorAll('.star-btn');
+
+    document.getElementById('nav-rate').addEventListener('click', () => {
+      ratingModal.classList.add('active');
+      // Reset state on open
+      starBtns.forEach(b => b.classList.remove('active'));
+      ratingThanks.style.display = 'none';
+      starsContainer.style.display = 'flex';
+    });
+
+    ratingClose.addEventListener('click', () => {
+      ratingModal.classList.remove('active');
+    });
+
+    ratingModal.addEventListener('click', (e) => {
+      if (e.target === ratingModal) {
+        ratingModal.classList.remove('active');
+      }
+    });
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const val = parseInt(btn.getAttribute('data-star'));
+        starBtns.forEach(b => {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-star')) <= val);
+        });
+      });
+
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-star'));
+        starBtns.forEach(b => {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-star')) <= val);
+        });
+        // Show thank you message
+        setTimeout(() => {
+          starsContainer.style.display = 'none';
+          ratingThanks.style.display = 'block';
+          setTimeout(() => {
+            ratingModal.classList.remove('active');
+          }, 1800);
+        }, 400);
+      });
+    });
+
+    starsContainer.addEventListener('mouseleave', () => {
+      starBtns.forEach(b => b.classList.remove('active'));
+    });
+  </script>
+</body>
+
+</html>
+```
